@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="Search active Belfast companies using public Companies House data.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+  <title>Belfast Company Finder</title>
+</head>
+<body>
+  <header class="top">
+    <div class="brand"><div class="mark">BC</div><div><h1>Belfast Company Finder</h1><p>Companies House research tool</p></div></div>
+    <span class="live">LIVE REGISTER DATA</span>
+  </header>
+  <main>
+    <section class="intro">
+      <p class="eyebrow">COMPANY SEARCH</p>
+      <h2>Find companies matching your criteria.</h2>
+      <p>Search active companies, check their registered-office location and incorporation date, then verify their active director count.</p>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head"><h3>Search filters</h3><span>Adjust any filter</span></div>
+      <form id="searchForm">
+        <div class="fields">
+          <label>Registered-office location<input id="location" value="Belfast" required></label>
+          <label>Minimum company age (years)<input id="minYears" type="number" min="0" max="100" value="10" required></label>
+          <label>Minimum director age<input id="minAge" type="number" min="18" max="100" value="60" required></label>
+          <label class="wide">SIC codes <input id="sic" placeholder="e.g. 43210, 62020 (leave blank for all)"><small>Use five-digit SIC codes separated by commas.</small></label>
+        </div>
+        <div class="fixed"><span>✓ Active companies only</span><span>✓ Exactly one active individual director</span></div>
+        <button id="searchButton" type="submit">Search Companies House <span>→</span></button>
+      </form>
+      <p class="disclaimer">Age is inferred from birth month/year only. Exact birthdays are not published by Companies House.</p>
+    </section>
+
+    <section id="status" class="status" aria-live="polite">Enter your filters and start a search.</section>
+    <section id="results" class="results"></section>
+  </main>
+  <footer>Data source: Companies House Public Data API · Company-level results only</footer>
+  <script src="app.js"></script>
+</body>
+</html>
