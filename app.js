@@ -1,4 +1,4 @@
-const API_BASE = "PASTE_YOUR_WORKER_URL_HERE";
+const API_BASE = "https://belfast-company-finder-api.liamgrantthomas04.workers.dev/api/search";
 const form = document.getElementById("searchForm");
 const button = document.getElementById("searchButton");
 const statusBox = document.getElementById("status");
